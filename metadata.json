@@ -1,0 +1,6 @@
+{
+  "name": "SummitDesk — Event Check-In & Session Tracker",
+  "description": "High-contrast event check-in desk, live session capacity tracker, organizer analytics, and post-event follow-up studio powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

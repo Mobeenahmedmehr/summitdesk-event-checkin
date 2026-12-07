@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tracks user workspace initialization and demo seeding sentinel.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "seededDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "seededDemo", "createdAt", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "An event managed by an organizer with venue, schedule, capacity, and lifecycle status.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "capacity": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Upcoming", "Live", "Completed"]
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "date", "startTime", "endTime", "venue", "capacity", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "A breakout or keynote session belonging to an event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "speaker": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "roomTrack": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "maxSeats": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "title", "speaker", "roomTrack", "startTime", "endTime", "maxSeats", "createdAt", "updatedAt"]
+    },
+    "Attendee": {
+      "title": "Attendee",
+      "description": "A registered guest, speaker, VIP, or walk-in for a specific event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "company": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "ticketType": {
+          "type": "string",
+          "enum": ["VIP", "General", "Speaker", "Staff"]
+        },
+        "checkInCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "registrationStatus": {
+          "type": "string",
+          "enum": ["Registered", "Checked-In", "Cancelled", "No-Show"]
+        },
+        "checkInTimestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "isWalkIn": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "fullName", "email", "company", "ticketType", "checkInCode", "registrationStatus", "isWalkIn", "notes", "createdAt", "updatedAt"]
+    },
+    "SessionAttendance": {
+      "title": "SessionAttendance",
+      "description": "Logs when a checked-in attendee enters a specific breakout session.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attendeeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "loggedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "loggedTimestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "attendeeId", "sessionId", "loggedBy", "loggedTimestamp"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized check-in staff or co-organizer assigned to an event.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "staff"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "uid", "email", "displayName", "role", "createdAt"]
+    },
+    "EventApplication": {
+      "title": "EventApplication",
+      "description": "A temporary attendee application submitted via shareable event link prior to staff approval/import.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "applicationStatus": {
+          "type": "string",
+          "enum": ["Pending", "Imported", "Declined"]
+        },
+        "importedAttendeeId": {
+          "type": ["string", "null"],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["eventId", "fullName", "email", "linkedinUrl", "phoneNumber", "referralCode", "applicationStatus", "importedAttendeeId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace initialization profile and seeding sentinel."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Top-level event documents owned by an organizer."
+    },
+    "/events/{eventId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/Session" },
+      "description": "Breakout and keynote sessions belonging to an event."
+    },
+    "/events/{eventId}/attendees/{attendeeId}": {
+      "schema": { "$ref": "#/entities/Attendee" },
+      "description": "Registered and walk-in attendees for an event."
+    },
+    "/events/{eventId}/sessionAttendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/SessionAttendance" },
+      "description": "Attendance logs linking an attendee to a session."
+    },
+    "/events/{eventId}/staff/{staffUid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Role assignments for event check-in staff and co-organizers."
+    },
+    "/events/{eventId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/EventApplication" },
+      "description": "Temporary external applications awaiting staff selection and import into attendees."
+    }
+  }
+}
