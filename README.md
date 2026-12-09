@@ -1,6 +1,7 @@
 # SummitDesk — Event Check-In & Session Tracker
 
 [![SummitDesk CI](https://github.com/Mobeenahmedmehr/summitdesk-event-checkin/actions/workflows/ci.yml/badge.svg)](https://github.com/Mobeenahmedmehr/summitdesk-event-checkin/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-SummitDesk-2563EB?style=flat-square&logo=googlechrome&logoColor=white)](https://summitdesk-event-check-in-session-tracker.ai.studio/)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
@@ -8,6 +9,8 @@
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 
 SummitDesk is a real-time Event Check-In, Session Capacity Tracking, Participant Application Review, and Post-Event Follow-Up web application built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Firebase (Authentication + Cloud Firestore)**.
+
+**Live App:** https://summitdesk-event-check-in-session-tracker.ai.studio/
 
 ---
 
